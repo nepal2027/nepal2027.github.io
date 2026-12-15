@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尼泊爾新年心靈籤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、純淨、像清晨在山上深呼吸
+   IDEA: 喜馬拉雅破曉時，輕敲一聲頌缽，收到一句給新年的心靈話語
+   PICTURE: 頌缽與擴散的聲波，抽完換成破曉山景上的白色籤卡
+   COLOUR and TYPE: 破曉靛藍 + 晨光蜜桃 + 雪白，經幡五色只做點綴；Noto Serif TC + 霞鶩文楷
+   LAYOUT: 單欄置中，標題、頌缽、名字、按鈕 */
+:root{color-scheme:light dark;--bg:light-dark(#f8f5fb,#12132a);--ink:light-dark(#272b57,#eef0ff);--mute:light-dark(#6f6a94,#b6b3d8);--soft:light-dark(#ffffff,#1d1f3d);--line:light-dark(#e3ddf0,#34365e);--indigo:#2c3270;--peach:#f2b48c;--saffron:#e8913a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header{position:relative;background:linear-gradient(180deg,#1f2554 0%,#4b4a8a 45%,#c79ab8 78%,#f6c7a6 100%);color:#fff;text-align:center;padding:54px 16px 70px;overflow:hidden}
+header svg.flags{position:absolute;left:0;top:0;width:100%;height:60px}
+header svg.mt{position:absolute;left:0;bottom:-1px;width:100%;height:60px}
+header small{display:block;font-size:14px;letter-spacing:.3em;opacity:.85}
+h1{margin:6px 0 0;font:700 clamp(34px,8vw,50px)/1.1 "Noto Serif TC",serif;letter-spacing:.08em;text-shadow:0 2px 16px rgba(30,20,70,.4)}
+main{max-width:540px;margin:0 auto;padding:8px 18px 44px}
+.stage{display:flex;justify-content:center;height:clamp(220px,38vh,320px)}
+.stage svg{height:100%;width:auto;overflow:visible}
+.ring{fill:none;stroke:#e8b07a;stroke-width:2.5;opacity:0;transform-origin:160px 200px;transform-box:view-box}
+.ring2{stroke:#a9a3d6}
+#mallet{transform-origin:300px 60px;transform-box:view-box}
+.ding #mallet{animation:strike .8s ease-in-out}
+@keyframes strike{0%{transform:none}30%{transform:rotate(12deg)}42%{transform:translate(-30px,26px) rotate(-10deg)}55%{transform:translate(-20px,16px) rotate(-6deg)}100%{transform:none}}
+.ding .ring{animation:ripple 1.8s ease-out .34s forwards}
+.ding .ring:nth-of-type(2){animation-delay:.6s}.ding .ring:nth-of-type(3){animation-delay:.86s}
+.ding #bowl{animation:hum 1.6s ease-out .34s}
+@keyframes ripple{0%{opacity:.85;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes hum{0%,100%{transform:translateX(0)}10%{transform:translateX(-2px)}20%{transform:translateX(2px)}30%{transform:translateX(-1px)}40%{transform:translateX(1px)}}
+@media(prefers-reduced-motion:reduce){.ding .ring,.ding #bowl,.ding #mallet{animation:none}}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px;color:var(--mute)}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+input[type=text]{min-height:50px}
+textarea{resize:vertical}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.go{display:block;width:100%;margin-top:18px;min-height:58px;font:700 20px "Noto Serif TC",serif;letter-spacing:.2em;background:linear-gradient(90deg,#2c3270,#5a4f9a);border:0;color:#fff;box-shadow:0 10px 24px rgba(44,50,112,.3)}
+.go:disabled{opacity:.6}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.main{background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:700}
+.ghost{border-style:dashed}
+#res img{display:block;width:100%;border-radius:16px;box-shadow:0 16px 36px rgba(44,50,112,.28)}
+.msg{font-size:14px;min-height:1.4em;margin:8px 0 0;color:var(--saffron)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:16px}
+#big{position:fixed;inset:0;z-index:50;background:rgba(14,14,36,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff;text-align:center}
+#big[hidden]{display:none}#big p{margin:0;font-size:16px;max-width:30em}
+#big img{max-width:100%;max-height:72vh;border-radius:8px;-webkit-touch-callout:default}
+#bigx{background:#fff;color:#272b57;border:0;padding-inline:28px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <svg class="flags" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
+  <small>HIMALAYA ・ 2027</small>
+  <h1>新年心靈籤</h1>
+  <svg class="mt" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 40 L50 22 L90 38 L140 12 L190 34 L230 18 L280 36 L330 10 L370 30 L400 24 L400 60Z" fill="var(--bg)"/></svg>
+</header>
+<main>
+  <section id="draw">
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 320 300" role="img" aria-label="頌缽">
+        <defs>
+          <linearGradient id="bz" x1="0" x2="1"><stop offset="0" stop-color="#7a4a1e"/><stop offset=".35" stop-color="#e3b26b"/><stop offset=".55" stop-color="#c58a3e"/><stop offset="1" stop-color="#6b3f17"/></linearGradient>
+          <linearGradient id="cu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a4f9a"/><stop offset="1" stop-color="#2c3270"/></linearGradient>
+        </defs>
+        <ellipse class="ring" cx="160" cy="200" rx="120" ry="40"/>
+        <ellipse class="ring ring2" cx="160" cy="200" rx="120" ry="40"/>
+        <ellipse class="ring" cx="160" cy="200" rx="120" ry="40"/>
+        <ellipse cx="160" cy="262" rx="112" ry="20" fill="rgba(44,50,112,.18)"/>
+        <path d="M56 246 Q160 214 264 246 Q250 272 160 274 Q70 272 56 246Z" fill="url(#cu)"/>
+        <g id="bowl">
+          <path d="M70 168 Q74 246 160 250 Q246 246 250 168Z" fill="url(#bz)"/>
+          <ellipse cx="160" cy="168" rx="90" ry="20" fill="#5a3412"/>
+          <ellipse cx="160" cy="168" rx="90" ry="20" fill="none" stroke="#f1cf92" stroke-width="5"/>
+          <path d="M84 190 Q160 206 236 190" stroke="rgba(255,236,190,.5)" stroke-width="2" fill="none"/>
+          <path d="M96 176 Q100 230 140 240" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="mallet"><g transform="rotate(-28 250 120)"><rect x="236" y="40" width="16" height="120" rx="8" fill="#8b5a2b"/><rect x="233" y="124" width="22" height="38" rx="11" fill="#d9c7a7"/></g></g>
+      </svg>
+    </div>
+    <label class="f" for="name">你的名字（會寫在籤上，可不填）</label>
+    <input type="text" id="name" maxlength="10" placeholder="例如：小美">
+    <button class="go" id="go" type="button">輕敲頌缽</button>
+    <p class="hint">閉上眼，想一個新年心願，再輕敲頌缽。</p>
+  </section>
+
+  <section id="res" hidden>
+    <img id="out" alt="我的 2027 新年心靈籤">
+    <div class="row">
+      <button class="main" id="save" type="button">儲存圖片</button>
+      <button id="share" type="button" hidden>直接分享</button>
+      <button class="ghost" id="bigbtn" type="button">開大圖，長按儲存</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <label class="f" for="cap">分享文案（可修改）</label>
+    <textarea id="cap" rows="3"></textarea>
+    <div class="row"><button id="copy" type="button">複製文案</button><button class="ghost" id="again" type="button">重新抽一支</button></div>
+    <p class="note">1/1 將您的心靈籤結果＋尼泊爾日出美照分享到 Facebook 或 Instagram，貼上文案，並加上 #雄獅旅遊 #尼泊爾跨年。<br><b>即可跟領隊兌換新年小禮物呦～～</b></p>
+  </section>
+</main>
+<div id="big" hidden><p>用手指<b>長按圖片</b>，選「儲存影像」或「下載圖片」就能存到手機相簿。</p><img id="bigimg" alt="心靈籤大圖"><button id="bigx" type="button">關閉</button></div>
+<script>
+{
+/* 關鍵字, 籤名, 籤詩上, 籤詩下, 事業財運健康感情旅運, 幸運物, 幸運色, 小叮嚀 */
+const Q=[
+ ['高遠','魚尾峰籤','峰頂金光照雪山','一年好運步步攀','54445','雪山明信片','金色','目標再高，今年都爬得上去。'],
+ ['放下','轉經輪籤','經輪一轉福自來','煩惱隨風散開懷','44544','轉經輪','正紅色','遇到卡關時，換個角度轉一轉就順了。'],
+ ['心願','五色經幡籤','五色經幡迎風揚','心願件件到身旁','45444','經幡','天空藍','把願望說出口，貴人自然會聽見。'],
+ ['平靜','頌缽籤','缽音一響心自靜','平安健康伴一生','34543','頌缽','古銅色','每天留十分鐘給自己，好好呼吸。'],
+ ['光明','日出籤','第一道光照門前','新年處處是晴天','45454','日出照片','橙黃色','早起的你，今年運氣特別好。'],
+ ['自在','費娃湖籤','湖面如鏡映山影','心情順遂又安寧','34455','小木船','湖水綠','放慢腳步，美好的事會自己靠近。'],
+ ['守護','佛塔籤','佛塔雙眼看四方','一路平安福綿長','34445','祈福手環','金黃色','出門在外，今年處處有人照應。'],
+ ['勇氣','聖母峰籤','世界之巔在眼前','再大夢想也能圓','54444','登山杖','冰川白','今年適合挑戰一件一直想做的事。'],
+ ['相遇','加德滿都籤','古城鐘聲迎晨曦','千年祝福滿行囊','44455','手工紙筆記本','陶土橘','珍惜每一次相遇，今年的緣分特別深。']
+];
+const W=1080,H=1350,AREAS=['事業','財運','健康','感情','旅運'],FLAG=['#2f6fd0','#ffffff','#d9362b','#2e9e5b','#f2c230'];
+const SERIF='"Noto Serif TC","Songti TC","PMingLiU",serif',KAI='"LXGW WenKai TC","BiauKai","KaiTi",serif',SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const INK='#272b57';
+const $=id=>document.getElementById(id);
+const cv=document.createElement('canvas'),ctx=cv.getContext('2d');cv.width=W;cv.height=H;
+let blob=null,url=null,dl=null,cur=null,actx=null;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+
+$('flags').innerHTML='<path d="M0 6 Q200 46 400 6" stroke="rgba(255,255,255,.6)" fill="none"/>'+Array.from({length:19},(_,i)=>{const x=10+i*20.5,t=x/400,y=6+(1-(2*t-1)**2)*20;return `<rect x="${x-6}" y="${y}" width="12" height="15" fill="${FLAG[i%5]}" opacity=".92" transform="rotate(${(t-.5)*14} ${x} ${y})"/>`}).join('');
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function t(str,x,y,font,fill,align){ctx.font=font;ctx.fillStyle=fill;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.fillText(str,x,y)}
+function sky(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f2554');g.addColorStop(.38,'#4b4a8a');g.addColorStop(.62,'#c79ab8');g.addColorStop(.8,'#f6c7a6');g.addColorStop(1,'#fbe6d2');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const R=rng(4);for(let i=0;i<70;i++){const y=R()*H*.4;ctx.fillStyle=`rgba(255,255,255,${.25+R()*.6*(1-y/(H*.4))})`;ctx.beginPath();ctx.arc(R()*W,y,1+R()*2.4,0,7);ctx.fill()}
+  const sg=ctx.createRadialGradient(W*.5,H*.86,10,W*.5,H*.86,W*.8);sg.addColorStop(0,'rgba(255,226,180,.9)');sg.addColorStop(.3,'rgba(255,200,160,.35)');sg.addColorStop(1,'rgba(255,200,160,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+  ridge([[0,.84],[.1,.76],[.2,.81],[.32,.7],[.44,.79],[.56,.72],[.68,.78],[.8,.68],[.92,.77],[1,.74]],'#8e86bd');
+  ridge([[0,.92],[.14,.84],[.28,.9],[.42,.83],[.58,.91],[.72,.85],[.86,.9],[1,.86]],'#5c5a96');
+}
+function ridge(pts,col){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);for(const[x,y]of pts)ctx.lineTo(x*W,y*H);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  for(let i=1;i<pts.length-1;i++){const[x,y]=pts[i];if(y>pts[i-1][1]||y>pts[i+1][1])continue;const px=x*W,py=y*H,w=W*.04,h=H*.028;
+    ctx.beginPath();ctx.moveTo(px-w,py+h);ctx.lineTo(px,py);ctx.lineTo(px+w,py+h);ctx.lineTo(px+w*.45,py+h*.72);ctx.lineTo(px,py+h*1.05);ctx.lineTo(px-w*.45,py+h*.72);ctx.closePath();ctx.fill()}
+}
+function flags(){
+  const y0=70,sag=70;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y0);ctx.quadraticCurveTo(W/2,y0+sag*2,W,y0);ctx.stroke();
+  for(let i=0;i<17;i++){const x=40+i*62,tt=x/W,y=y0+(1-(2*tt-1)**2)*sag;ctx.save();ctx.translate(x,y);ctx.rotate((tt-.5)*.5);
+    ctx.fillStyle=FLAG[i%5];ctx.globalAlpha=.93;ctx.fillRect(-20,0,40,50);ctx.globalAlpha=.25;ctx.fillStyle='#000';ctx.fillRect(-20,44,40,6);ctx.restore()}
+}
+function mandala(cx,cy,r){
+  const g=ctx.createRadialGradient(cx,cy,r*.1,cx,cy,r);g.addColorStop(0,'#fff3e6');g.addColorStop(1,'#f7d3b6');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.strokeStyle='rgba(200,130,80,.55)';ctx.lineWidth=2;
+  for(let i=0;i<16;i++){ctx.rotate(Math.PI/8);ctx.beginPath();ctx.moveTo(0,-r*.72);ctx.quadraticCurveTo(r*.18,-r*.92,0,-r*1.04);ctx.quadraticCurveTo(-r*.18,-r*.92,0,-r*.72);ctx.stroke()}
+  ctx.restore();
+  ctx.strokeStyle='rgba(200,130,80,.6)';ctx.lineWidth=1.5;for(const k of[.7,1.08]){ctx.beginPath();ctx.arc(cx,cy,r*k,0,7);ctx.stroke()}
+}
+function dots(x,y,n){for(let k=0;k<5;k++){ctx.beginPath();ctx.arc(x+k*44,y,13,0,7);if(k<n){const g=ctx.createLinearGradient(0,y-13,0,y+13);g.addColorStop(0,'#f6b26b');g.addColorStop(1,'#e07b39');ctx.fillStyle=g;ctx.fill()}else{ctx.lineWidth=2;ctx.strokeStyle='rgba(39,43,87,.25)';ctx.stroke()}}}
+function card(q,name){
+  const[kw,title,p1,p2,rt,item,color,tip]=q;
+  sky();flags();
+  const px=86,py=230,pw=W-172,ph=1010;
+  ctx.save();ctx.shadowColor='rgba(30,25,80,.35)';ctx.shadowBlur=40;ctx.shadowOffsetY=12;ctx.fillStyle='rgba(255,252,248,.9)';rr(px,py,pw,ph,36);ctx.fill();ctx.restore();
+  ctx.strokeStyle='rgba(232,145,58,.45)';ctx.lineWidth=2;rr(px+16,py+16,pw-32,ph-32,26);ctx.stroke();
+  t(name?`${name} 的 2027 新年心靈籤`:'2027 新年心靈籤',W/2,py+72,`700 34px ${SANS}`,'#7a6fa8');
+  mandala(W/2,py+218,104);
+  t(kw,W/2,py+220,`700 84px ${SERIF}`,INK);
+  t(title,W/2,py+388,`700 62px ${SERIF}`,INK);
+  t(p1,W/2,py+470,`400 52px ${KAI}`,'#4a4580');t(p2,W/2,py+536,`400 52px ${KAI}`,'#4a4580');
+  ctx.strokeStyle='rgba(232,145,58,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.26,py+590);ctx.lineTo(W*.46,py+590);ctx.moveTo(W*.54,py+590);ctx.lineTo(W*.74,py+590);ctx.stroke();
+  ctx.save();ctx.translate(W/2,py+590);ctx.rotate(Math.PI/4);ctx.fillStyle='#e8913a';ctx.fillRect(-7,-7,14,14);ctx.restore();
+  AREAS.forEach((a,i)=>{const y=py+640+i*50;t(a,W/2-70,y,`700 34px ${SANS}`,'#6f6a94','right');dots(W/2-30,y,+rt[i])});
+  t(`幸運物：${item}　幸運色：${color}`,W/2,py+912,`700 34px ${SANS}`,INK);
+  t(tip,W/2,py+962,`400 36px ${KAI}`,'#7a6fa8');
+  t('NEPAL ・ 2027.01.01',W/2,H-50,`700 30px ${SANS}`,'rgba(255,255,255,.92)');
+}
+async function make(i,name){
+  const q=Q[i];
+  try{await Promise.all([document.fonts.load(`700 60px "Noto Serif TC"`,q[0]+q[1]),document.fonts.load(`400 50px "LXGW WenKai TC"`,q[2]+q[3]+q[7]),document.fonts.load(`700 34px "Noto Sans TC"`,AREAS.join('')+'幸運物色：'+q[5]+q[6]+name+'的新年心靈籤NEPAL・0123456789.')])}catch(e){}
+  card(q,name);
+  await new Promise(r=>cv.toBlob(b=>{blob=b;const u=URL.createObjectURL(b);$('out').src=u;if(url)URL.revokeObjectURL(url);url=u;r()},'image/jpeg',.92));
+  $('cap').value=`2027 新年，我在尼泊爾抽到「${q[1]}」，心靈關鍵字是「${q[0]}」。${q[2]}，${q[3]}。附上我在尼泊爾拍的 2027 第一道日出，祝大家新年快樂🙏  #雄獅旅遊 #尼泊爾跨年`;
+}
+function show(i,name){cur={i,name};$('draw').hidden=true;$('res').hidden=false;$('msg').textContent='';make(i,name);try{localStorage.setItem('np-spirit',JSON.stringify(cur))}catch(e){}scrollTo(0,0)}
+function bowlSound(){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const now=actx.currentTime+.34,out=actx.createGain();out.gain.value=.22;out.connect(actx.destination);
+    [[220,1,4.5],[598,.45,3.5],[1130,.22,2.4],[1720,.1,1.6]].forEach(([f,v,d])=>{const o=actx.createOscillator(),g=actx.createGain(),l=actx.createOscillator(),lg=actx.createGain();
+      o.type='sine';o.frequency.value=f;l.frequency.value=4+Math.random()*2;lg.gain.value=f*.002;l.connect(lg);lg.connect(o.frequency);
+      g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(v,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+d);o.connect(g);g.connect(out);o.start(now);l.start(now);o.stop(now+d);l.stop(now+d)})}catch(e){}
+}
+$('go').onclick=()=>{
+  const name=$('name').value.trim(),stage=$('stage'),i=Math.random()*Q.length|0;$('go').disabled=true;bowlSound();
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  stage.classList.remove('ding');void stage.offsetWidth;stage.classList.add('ding');
+  setTimeout(()=>{stage.classList.remove('ding');$('go').disabled=false;show(i,name)},reduce?300:2700);
+};
+$('again').onclick=()=>{$('res').hidden=true;$('draw').hidden=false;try{localStorage.removeItem('np-spirit')}catch(e){}if(cur)$('name').value=cur.name||''};
+function showBig(){const r=new FileReader();r.onload=()=>{$('bigimg').src=r.result;$('big').hidden=false};r.readAsDataURL(blob)}
+$('bigbtn').onclick=()=>{if(blob)showBig()};
+$('bigx').onclick=()=>{$('big').hidden=true};
+$('save').onclick=async()=>{
+  const m=$('msg');if(!blob){m.textContent='籤卡還在產生中，請稍等一下。';return}
+  if(dl){try{await dl.save({filename:'2027尼泊爾心靈籤.jpg',data:blob});m.textContent='已儲存！1/1 記得分享並 tag @雄獅旅遊。';return}
+    catch(e){if(e&&e.code==='declined'){m.textContent='已取消儲存。';return}showBig();return}}
+  if(inFrame||matchMedia('(pointer:coarse)').matches){showBig();return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027尼泊爾心靈籤.jpg';document.body.appendChild(a);a.click();a.remove();m.textContent='已開始下載。';
+};
+try{const f=new File([new Blob(['x'],{type:'image/jpeg'})],'a.jpg',{type:'image/jpeg'});if(!inFrame&&navigator.canShare&&navigator.canShare({files:[f]}))$('share').hidden=false}catch(e){}
+$('share').onclick=async()=>{const m=$('msg');if(!blob)return;
+  try{await navigator.clipboard.writeText($('cap').value)}catch(e){}
+  try{await navigator.share({files:[new File([blob],'2027尼泊爾心靈籤.jpg',{type:'image/jpeg'})],text:$('cap').value});m.textContent='分享完成！'}
+  catch(e){if(e&&e.name!=='AbortError')m.textContent='這支手機無法直接分享，請先儲存圖片再到 App 裡發文。'}};
+$('copy').onclick=async()=>{const c=$('cap');try{await navigator.clipboard.writeText(c.value);$('msg').textContent='文案已複製，貼到貼文裡就好。'}catch(e){c.focus();c.select();$('msg').textContent='請長按文字框，全選後複製。'}};
+try{const s=JSON.parse(localStorage.getItem('np-spirit')||'null');if(s&&Q[s.i])show(s.i,s.name||'')}catch(e){}
+(async()=>{try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){dl=null}})();
+}
+</script>
+</body>
+</html>
